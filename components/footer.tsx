@@ -1,128 +1,96 @@
 import Link from "next/link"
-import { Instagram, Facebook } from "lucide-react"
+import { Facebook, Instagram } from "lucide-react"
+import { storeData } from "@/lib/store-data"
 
-const footerLinks = {
-  productos: [
-    { name: "Juegos de mesa", href: "#" },
-    { name: "Magic: The Gathering", href: "#" },
-    { name: "Warhammer", href: "#" },
-    { name: "Accesorios", href: "#" },
-    { name: "Novedades", href: "#" },
-  ],
-  servicios: [
-    { name: "Reservas", href: "#" },
-    { name: "Encargos", href: "#" },
-    { name: "Ludoteca", href: "#" },
-    { name: "Eventos", href: "#" },
-    { name: "Mesa de pintura", href: "#" },
-  ],
-  tienda: [
-    { name: "Sobre nosotros", href: "#" },
-    { name: "Contacto", href: "#" },
-    { name: "Horario", href: "#" },
-    { name: "Cómo llegar", href: "#" },
-  ],
-}
+const footerGroups = [
+  {
+    title: "Explorar",
+    links: [
+      { name: "Catálogo", href: "#categorias" },
+      { name: "Novedades", href: "#novedades" },
+      { name: "Reservas", href: "#reservas" },
+    ],
+  },
+  {
+    title: "Tienda",
+    links: [
+      { name: "Comunidad", href: "#comunidad" },
+      { name: "Actividad", href: "#actividad" },
+      { name: "Contacto", href: "#contacto" },
+    ],
+  },
+]
+
+const socialLinks = [
+  {
+    name: "Instagram",
+    href: storeData.instagramUrl,
+    icon: Instagram,
+  },
+  {
+    name: "Facebook",
+    href: storeData.facebookUrl,
+    icon: Facebook,
+  },
+].filter((link): link is { name: string; href: string; icon: typeof Instagram } => Boolean(link.href))
 
 export function Footer() {
   return (
     <footer className="border-t bg-background">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
-        <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-5">
-          {/* Brand */}
-          <div className="lg:col-span-2">
-            <Link href="/" className="inline-block">
-              <span className="font-serif text-2xl font-bold text-foreground">
-                Dr. Game
-              </span>
+        <div className="grid gap-10 lg:grid-cols-[1.2fr_0.8fr_0.8fr]">
+          <div>
+            <Link href="#inicio" className="inline-block font-serif text-2xl font-bold text-foreground">
+              {storeData.storeName}
             </Link>
-            <p className="mt-4 max-w-xs text-sm leading-relaxed text-muted-foreground">
-              Tu tienda de juegos de mesa, cartas coleccionables y hobbies en Sitges. 
-              Más que una tienda, una comunidad.
+            <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
+              Juegos de mesa, Magic, Warhammer y accesorios en {storeData.city}, con foco en
+              novedades, reservas, encargos y recogida en tienda.
             </p>
-            <div className="mt-6 flex gap-4">
-              <a
-                href="#"
-                className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                aria-label="Instagram"
-              >
-                <Instagram className="size-5" />
-              </a>
-              <a
-                href="#"
-                className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
-                aria-label="Facebook"
-              >
-                <Facebook className="size-5" />
-              </a>
+            <p className="mt-4 text-sm text-muted-foreground">{storeData.pickupMessage}</p>
+
+            {socialLinks.length > 0 ? (
+              <div className="mt-6 flex gap-3">
+                {socialLinks.map((link) => (
+                  <a
+                    key={link.name}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex size-10 items-center justify-center rounded-full bg-muted text-muted-foreground transition-colors hover:bg-primary hover:text-primary-foreground"
+                    aria-label={link.name}
+                  >
+                    <link.icon className="size-5" />
+                  </a>
+                ))}
+              </div>
+            ) : null}
+          </div>
+
+          {footerGroups.map((group) => (
+            <div key={group.title}>
+              <h3 className="text-sm font-semibold uppercase tracking-[0.18em] text-foreground">
+                {group.title}
+              </h3>
+              <ul className="mt-4 flex flex-col gap-3">
+                {group.links.map((link) => (
+                  <li key={link.name}>
+                    <Link
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
-
-          {/* Links */}
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Productos</h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {footerLinks.productos.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Servicios</h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {footerLinks.servicios.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h3 className="text-sm font-semibold text-foreground">Tienda</h3>
-            <ul className="mt-4 flex flex-col gap-3">
-              {footerLinks.tienda.map((link) => (
-                <li key={link.name}>
-                  <Link
-                    href={link.href}
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                  >
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          ))}
         </div>
 
-        {/* Bottom */}
-        <div className="mt-12 border-t pt-8">
-          <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
-            <p className="text-xs text-muted-foreground">
-              © {new Date().getFullYear()} Dr. Game. Todos los derechos reservados.
-            </p>
-            <div className="flex gap-6">
-              <Link href="#" className="text-xs text-muted-foreground hover:text-foreground">
-                Política de privacidad
-              </Link>
-              <Link href="#" className="text-xs text-muted-foreground hover:text-foreground">
-                Términos y condiciones
-              </Link>
-            </div>
-          </div>
+        <div className="mt-10 flex flex-col gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} {storeData.storeName}</p>
+          <p>Reserva, encargo y recogida en tienda.</p>
         </div>
       </div>
     </footer>

@@ -1,101 +1,124 @@
 "use client"
 
+import type { FormEvent } from "react"
+import { MessageCircle, Package, Store } from "lucide-react"
+import { toast } from "@/hooks/use-toast"
 import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import { Calendar, Package, Bell } from "lucide-react"
+import { Textarea } from "@/components/ui/textarea"
+import { storeData } from "@/lib/store-data"
+
+const requestSteps = [
+  {
+    icon: MessageCircle,
+    title: "Solicitud sencilla",
+    description: "Deja nombre, contacto y producto. La idea es preparar una vía simple de consulta.",
+  },
+  {
+    icon: Package,
+    title: "Reserva o encargo",
+    description: "Sirve tanto para asegurar una novedad como para pedir material que no ves en la home.",
+  },
+  {
+    icon: Store,
+    title: "Recogida en tienda",
+    description: "La experiencia está pensada para confirmar disponibilidad y resolver la entrega en tienda física.",
+  },
+]
 
 export function ReservationSection() {
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault()
+    toast({
+      title: "Solicitud preparada",
+      description: "Solicitud preparada para conectar con email / WhatsApp en la siguiente iteración.",
+    })
+    event.currentTarget.reset()
+  }
+
   return (
-    <section id="reservas" className="bg-primary/5 py-16 sm:py-24">
+    <section id="reservas" className="scroll-mt-24 bg-primary/5 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
-          {/* Info */}
+        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div className="flex flex-col gap-6">
-            <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-              Reserva novedades y encarga productos
-            </h2>
-            <p className="text-lg leading-relaxed text-muted-foreground">
-              No te quedes sin lo que buscas. Reserva los próximos lanzamientos o 
-              encarga productos que no tenemos en stock y te avisamos cuando lleguen.
-            </p>
+            <div>
+              <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+                Reservas y encargos
+              </p>
+              <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
+                Un formulario de intención listo para la siguiente iteración
+              </h2>
+              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+                {storeData.reservationMessage}
+              </p>
+            </div>
 
-            <div className="flex flex-col gap-4">
-              <div className="flex items-start gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <Calendar className="size-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Reserva novedades</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Asegúrate los nuevos lanzamientos antes de que lleguen a tienda
+            <div className="grid gap-4">
+              {requestSteps.map((step) => (
+                <div
+                  key={step.title}
+                  className="rounded-2xl border border-border/70 bg-card/80 p-5 shadow-sm"
+                >
+                  <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10">
+                    <step.icon className="size-5 text-primary" />
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-foreground">{step.title}</h3>
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                    {step.description}
                   </p>
                 </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <Package className="size-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Encargos especiales</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Pedimos cualquier producto que no tengamos en catálogo
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-start gap-4">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-primary/10">
-                  <Bell className="size-5 text-primary" />
-                </div>
-                <div>
-                  <h3 className="font-semibold text-foreground">Te avisamos</h3>
-                  <p className="text-sm text-muted-foreground">
-                    Recibe una notificación cuando tu producto esté listo para recoger
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
           </div>
 
-          {/* Form */}
-          <Card className="shadow-lg">
+          <Card className="border-border/70 shadow-lg">
             <CardHeader>
-              <CardTitle>Solicitar reserva o encargo</CardTitle>
+              <CardTitle>Reservar o encargar producto</CardTitle>
               <CardDescription>
-                Rellena el formulario y nos pondremos en contacto contigo
+                Recogemos la intención de compra y dejamos la pieza lista para conectar
+                con contacto real más adelante.
               </CardDescription>
             </CardHeader>
             <CardContent>
-              <form className="flex flex-col gap-4">
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="name" className="text-sm font-medium text-foreground">
-                    Nombre
-                  </label>
-                  <Input id="name" placeholder="Tu nombre" />
-                </div>
+              <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="name" className="text-sm font-medium text-foreground">
+                      Nombre
+                    </label>
+                    <Input id="name" name="name" placeholder="Tu nombre" required />
+                  </div>
 
-                <div className="flex flex-col gap-2">
-                  <label htmlFor="contact" className="text-sm font-medium text-foreground">
-                    Email o WhatsApp
-                  </label>
-                  <Input id="contact" placeholder="tu@email.com o +34 600 000 000" />
+                  <div className="flex flex-col gap-2">
+                    <label htmlFor="contact" className="text-sm font-medium text-foreground">
+                      Email o teléfono
+                    </label>
+                    <Input
+                      id="contact"
+                      name="contact"
+                      placeholder="tu@email.com o +34..."
+                      required
+                    />
+                  </div>
                 </div>
 
                 <div className="flex flex-col gap-2">
                   <label htmlFor="product" className="text-sm font-medium text-foreground">
-                    Producto que te interesa
+                    Producto o referencia
                   </label>
-                  <Input id="product" placeholder="Nombre del producto o descripción" />
+                  <Input
+                    id="product"
+                    name="product"
+                    placeholder="Nombre del producto, edición o formato"
+                    required
+                  />
                 </div>
 
                 <div className="flex flex-col gap-2">
-                  <label className="text-sm font-medium text-foreground">
-                    Tipo de solicitud
-                  </label>
-                  <div className="flex gap-4">
-                    <label className="flex items-center gap-2 cursor-pointer">
+                  <span className="text-sm font-medium text-foreground">Tipo de solicitud</span>
+                  <div className="flex flex-wrap gap-4">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
                       <input
                         type="radio"
                         name="type"
@@ -103,22 +126,40 @@ export function ReservationSection() {
                         className="size-4 accent-primary"
                         defaultChecked
                       />
-                      <span className="text-sm text-foreground">Reserva</span>
+                      <span>Reserva</span>
                     </label>
-                    <label className="flex items-center gap-2 cursor-pointer">
+                    <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
                       <input
                         type="radio"
                         name="type"
                         value="encargo"
                         className="size-4 accent-primary"
                       />
-                      <span className="text-sm text-foreground">Encargo</span>
+                      <span>Encargo</span>
                     </label>
                   </div>
                 </div>
 
+                <div className="flex flex-col gap-2">
+                  <label htmlFor="notes" className="text-sm font-medium text-foreground">
+                    Detalles adicionales
+                  </label>
+                  <Textarea
+                    id="notes"
+                    name="notes"
+                    placeholder="Cantidad, facción, edición, idioma o cualquier detalle útil"
+                    rows={4}
+                  />
+                </div>
+
+                <p className="text-xs leading-relaxed text-muted-foreground">
+                  Esta versión no envía pedidos reales ni confirma disponibilidad automática.
+                  Solo prepara la interacción para conectarla con email o WhatsApp en el
+                  siguiente paso.
+                </p>
+
                 <Button type="submit" className="mt-2 w-full">
-                  Enviar solicitud
+                  Preparar solicitud
                 </Button>
               </form>
             </CardContent>

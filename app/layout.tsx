@@ -1,38 +1,39 @@
-import type { Metadata } from 'next'
-import { Inter, Playfair_Display } from 'next/font/google'
-import { Analytics } from '@vercel/analytics/next'
-import './globals.css'
+import type { Metadata } from "next"
+import { Inter, Playfair_Display } from "next/font/google"
+import { Analytics } from "@vercel/analytics/next"
+import { Toaster } from "@/components/ui/toaster"
+import { storeData } from "@/lib/store-data"
+import "./globals.css"
 
-const inter = Inter({ 
+const inter = Inter({
   subsets: ["latin"],
-  variable: '--font-inter'
-});
+  variable: "--font-inter",
+})
 
-const playfair = Playfair_Display({ 
+const playfair = Playfair_Display({
   subsets: ["latin"],
-  variable: '--font-playfair'
-});
+  variable: "--font-playfair",
+})
 
 export const metadata: Metadata = {
-  title: 'Dr. Game | Tu tienda de juegos de mesa en Sitges',
-  description: 'Juegos de mesa, Magic: The Gathering, Warhammer y más. Reserva novedades, encarga productos y únete a nuestra comunidad hobby en Sitges.',
-  generator: 'v0.app',
+  title: `${storeData.storeName} | Juegos de mesa, Magic y hobby en ${storeData.city}`,
+  description: `Tienda local en ${storeData.city} con juegos de mesa, Magic, Warhammer y accesorios. Consulta novedades, reservas, encargos y recogida en tienda.`,
   icons: {
     icon: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
+        url: "/icon-light-32x32.png",
+        media: "(prefers-color-scheme: light)",
       },
       {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
+        url: "/icon-dark-32x32.png",
+        media: "(prefers-color-scheme: dark)",
       },
       {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: "/icon.svg",
+        type: "image/svg+xml",
       },
     ],
-    apple: '/apple-icon.png',
+    apple: "/apple-icon.png",
   },
 }
 
@@ -45,6 +46,7 @@ export default function RootLayout({
     <html lang="es">
       <body className={`${inter.variable} ${playfair.variable} font-sans antialiased`}>
         {children}
+        <Toaster />
         <Analytics />
       </body>
     </html>

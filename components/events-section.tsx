@@ -1,83 +1,65 @@
+import Link from "next/link"
+import { BrushCleaning, CalendarRange, Swords, Users } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
-import { Badge } from "@/components/ui/badge"
-import { Calendar, Clock } from "lucide-react"
 
-const events = [
+const activityCards = [
   {
-    title: "Friday Night Magic",
-    day: "Viernes",
-    time: "19:00",
-    description: "Torneo semanal de Magic: The Gathering. Formato estándar y draft. Premios para los ganadores.",
-    category: "Magic",
-    recurring: true,
+    icon: Swords,
+    title: "Torneos y encuentros",
+    description: "Magic y otros formatos competitivos o casuales según el calendario que marque la tienda y la comunidad.",
   },
   {
-    title: "Tarde de Juegos de Mesa",
-    day: "Sábado",
-    time: "17:00",
-    description: "Sesión abierta de juegos de mesa. Trae el tuyo o juega con los de la ludoteca. Todos los niveles.",
-    category: "Juegos de mesa",
-    recurring: true,
+    icon: Users,
+    title: "Tardes de juegos",
+    description: "Sesiones para descubrir juegos de mesa, probar novedades y compartir mesa con otros aficionados.",
   },
   {
-    title: "Sesión de Pintura Warhammer",
-    day: "Domingo",
-    time: "11:00",
-    description: "Taller de pintura de miniaturas. Pinturas y herramientas disponibles. Consejos de expertos.",
-    category: "Warhammer",
-    recurring: true,
+    icon: BrushCleaning,
+    title: "Hobby y pintura",
+    description: "Actividad pensada para miniaturas, pintura y proyectos que merece la pena comentar en persona.",
   },
 ]
 
 export function EventsSection() {
   return (
-    <section className="bg-secondary/50 py-16 sm:py-24">
+    <section id="actividad" className="scroll-mt-24 bg-secondary/50 py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Próximos eventos
-          </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Únete a nuestros eventos semanales y conoce a la comunidad
-          </p>
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+              Comunidad y eventos
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+              Actividad flexible, comunicada con prudencia
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+              Aquí no se fija una agenda inventada. La propuesta es mostrar el tipo de
+              actividad que puede vivir la tienda y dirigir la consulta a tienda o redes
+              para confirmar fechas.
+            </p>
+          </div>
+
+          <Button variant="outline" asChild>
+            <Link href="#contacto">Consultar actividad</Link>
+          </Button>
         </div>
 
-        <div className="grid gap-6 md:grid-cols-3">
-          {events.map((event) => (
-            <Card key={event.title} className="overflow-hidden">
+        <div className="mt-8 grid gap-4 md:grid-cols-3">
+          {activityCards.map((card) => (
+            <Card key={card.title} className="border-border/70 py-0 shadow-sm">
               <CardContent className="p-6">
-                <div className="flex items-center justify-between">
-                  <Badge variant="secondary" className="text-xs">
-                    {event.category}
-                  </Badge>
-                  {event.recurring && (
-                    <span className="text-xs text-muted-foreground">Semanal</span>
-                  )}
+                <div className="flex size-12 items-center justify-center rounded-2xl bg-primary/10">
+                  <card.icon className="size-5 text-primary" />
                 </div>
-                
-                <h3 className="mt-4 font-serif text-xl font-semibold text-foreground">
-                  {event.title}
-                </h3>
-                
-                <div className="mt-3 flex items-center gap-4 text-sm text-muted-foreground">
-                  <div className="flex items-center gap-1">
-                    <Calendar className="size-4" />
-                    <span>{event.day}</span>
-                  </div>
-                  <div className="flex items-center gap-1">
-                    <Clock className="size-4" />
-                    <span>{event.time}</span>
-                  </div>
-                </div>
-                
-                <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
-                  {event.description}
+                <h3 className="mt-5 text-xl font-semibold text-foreground">{card.title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
+                  {card.description}
                 </p>
-                
-                <Button variant="outline" className="mt-6 w-full">
-                  Me interesa
-                </Button>
+                <div className="mt-5 flex items-center gap-2 text-sm text-muted-foreground">
+                  <CalendarRange className="size-4" />
+                  <span>Consulta próximas fechas en tienda o redes.</span>
+                </div>
               </CardContent>
             </Card>
           ))}

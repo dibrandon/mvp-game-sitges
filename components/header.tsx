@@ -2,36 +2,37 @@
 
 import { useState } from "react"
 import Link from "next/link"
-import { Menu, X } from "lucide-react"
+import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTrigger, SheetTitle } from "@/components/ui/sheet"
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { storeData } from "@/lib/store-data"
 
 const navigation = [
-  { name: "Inicio", href: "#" },
+  { name: "Inicio", href: "#inicio" },
+  { name: "Catálogo", href: "#categorias" },
   { name: "Novedades", href: "#novedades" },
-  { name: "Juegos de mesa", href: "#categorias" },
-  { name: "Magic", href: "#categorias" },
-  { name: "Warhammer", href: "#categorias" },
   { name: "Reservas", href: "#reservas" },
   { name: "Comunidad", href: "#comunidad" },
-  { name: "Contacto", href: "#contacto" },
+  { name: "Actividad", href: "#actividad" },
+  { name: "Tienda", href: "#contacto" },
 ]
 
 export function Header() {
   const [isOpen, setIsOpen] = useState(false)
 
   return (
-    <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+    <header className="sticky top-0 z-50 w-full border-b border-border/70 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2">
+        <Link href="/" className="flex items-baseline gap-2">
           <span className="font-serif text-2xl font-bold tracking-tight text-foreground">
-            Dr. Game
+            {storeData.storeName}
+          </span>
+          <span className="hidden text-xs uppercase tracking-[0.2em] text-muted-foreground sm:inline-block">
+            {storeData.city}
           </span>
         </Link>
 
-        {/* Desktop Navigation */}
-        <nav className="hidden lg:flex lg:items-center lg:gap-6">
+        <nav className="hidden items-center gap-6 lg:flex">
           {navigation.map((item) => (
             <Link
               key={item.name}
@@ -43,17 +44,15 @@ export function Header() {
           ))}
         </nav>
 
-        {/* Desktop CTAs */}
-        <div className="hidden lg:flex lg:items-center lg:gap-3">
-          <Button variant="outline" size="sm">
-            Encargar producto
+        <div className="hidden items-center gap-3 lg:flex">
+          <Button variant="outline" size="sm" asChild>
+            <Link href="#novedades">Ver novedades</Link>
           </Button>
-          <Button size="sm">
-            Reservar novedad
+          <Button size="sm" asChild>
+            <Link href="#reservas">Reservar o encargar</Link>
           </Button>
         </div>
 
-        {/* Mobile Menu */}
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild className="lg:hidden">
             <Button variant="ghost" size="icon">
@@ -62,8 +61,15 @@ export function Header() {
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-full sm:max-w-sm">
-            <SheetTitle className="sr-only">Menú de navegación</SheetTitle>
+            <SheetTitle className="sr-only">Navegación principal</SheetTitle>
             <div className="flex flex-col gap-6 pt-6">
+              <div>
+                <p className="font-serif text-2xl font-semibold text-foreground">
+                  {storeData.storeName}
+                </p>
+                <p className="text-sm text-muted-foreground">{storeData.city}</p>
+              </div>
+
               <nav className="flex flex-col gap-4">
                 {navigation.map((item) => (
                   <Link
@@ -76,12 +82,17 @@ export function Header() {
                   </Link>
                 ))}
               </nav>
-              <div className="flex flex-col gap-3 pt-4 border-t">
-                <Button variant="outline" className="w-full">
-                  Encargar producto
+
+              <div className="flex flex-col gap-3 border-t pt-4">
+                <Button variant="outline" className="w-full" asChild>
+                  <Link href="#novedades" onClick={() => setIsOpen(false)}>
+                    Ver novedades
+                  </Link>
                 </Button>
-                <Button className="w-full">
-                  Reservar novedad
+                <Button className="w-full" asChild>
+                  <Link href="#reservas" onClick={() => setIsOpen(false)}>
+                    Reservar o encargar
+                  </Link>
                 </Button>
               </div>
             </div>

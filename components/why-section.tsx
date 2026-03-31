@@ -1,53 +1,60 @@
-import { MessageCircle, Bookmark, Store, Users, Sparkles } from "lucide-react"
+import { Bookmark, MessageCircle, Sparkles, Store, Users } from "lucide-react"
 
 const reasons = [
   {
     icon: MessageCircle,
-    title: "Asesoramiento experto",
-    description: "Te ayudamos a encontrar el juego perfecto para ti o para regalar. Conocemos cada producto.",
+    title: "Asesoramiento útil",
+    description: "Recomendación directa para elegir juego, producto de TCG o material de hobby sin dar rodeos.",
   },
   {
     icon: Bookmark,
-    title: "Reservas sin complicaciones",
-    description: "Reserva novedades fácilmente y te avisamos cuando lleguen. Sin compromisos.",
+    title: "Reservas simples",
+    description: "Un proceso claro para dejar intención de compra sin depender todavía de stock en tiempo real.",
   },
   {
     icon: Store,
     title: "Recogida en tienda",
-    description: "Compra online y recoge en nuestra tienda de Sitges. Rápido y cómodo.",
-  },
-  {
-    icon: Users,
-    title: "Comunidad activa",
-    description: "Eventos semanales, torneos y un espacio para jugar. Más que una tienda.",
+    description: "La propuesta comercial se apoya en la tienda física como punto natural para cerrar la operación.",
   },
   {
     icon: Sparkles,
-    title: "Catálogo curado",
-    description: "Seleccionamos los mejores productos. Calidad sobre cantidad.",
+    title: "Selección curada",
+    description: "Catálogo de muestra pensado para parecer creíble, editable y fácil de presentar a cliente real.",
+  },
+  {
+    icon: Users,
+    title: "Comunidad local",
+    description: "La tienda gana valor cuando producto y experiencia física conectan con la escena de Sitges.",
   },
 ]
 
 export function WhySection() {
   return (
-    <section className="bg-background py-16 sm:py-24">
+    <section className="bg-background py-16 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            ¿Por qué Dr. Game?
+        <div className="mx-auto mb-10 max-w-3xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
+            Por qué esta propuesta funciona
+          </p>
+          <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
+            Menos humo, más utilidad comercial
           </h2>
-          <p className="mt-4 text-lg text-muted-foreground">
-            Tu tienda de confianza en Sitges desde hace años
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
+            La home se apoya en argumentos realistas para una tienda especializada: producto,
+            consejo, reservas, recogida y comunidad local.
           </p>
         </div>
 
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-5">
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-5">
           {reasons.map((reason) => (
-            <div key={reason.title} className="flex flex-col items-center text-center">
-              <div className="flex size-14 items-center justify-center rounded-full bg-primary/10">
-                <reason.icon className="size-7 text-primary" />
+            <div
+              key={reason.title}
+              className="rounded-2xl border border-border/70 bg-card/80 p-5 text-center shadow-sm"
+            >
+              <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-primary/10">
+                <reason.icon className="size-6 text-primary" />
               </div>
-              <h3 className="mt-4 font-semibold text-foreground">{reason.title}</h3>
+              <h3 className="mt-4 text-base font-semibold text-foreground">{reason.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                 {reason.description}
               </p>
