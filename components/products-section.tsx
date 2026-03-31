@@ -57,15 +57,14 @@ export function ProductsSection() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-3xl">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-              Novedades y producto destacado
+              Novedades destacadas
             </p>
             <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Una selección editable, compacta y lista para enseñar
+              Una selección para descubrir, reservar o encargar
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Esta muestra de catálogo enseña precio, estado y acción principal sin simular
-              un checkout real. Todo está pensado para consulta, reserva, encargo y recogida
-              en tienda.
+              Encuentra juegos, producto de TCG, Warhammer y accesorios con precio visible,
+              disponibilidad clara y recogida en tienda.
             </p>
           </div>
 
@@ -87,14 +86,16 @@ export function ProductsSection() {
         </div>
 
         <div className="mt-8 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-          {featuredCatalogProducts.map((product) => {
+          {featuredCatalogProducts.map((product, index) => {
             const config = statusConfig[product.availabilityStatus]
             const Icon = config.icon
 
             return (
               <Card
                 key={product.id}
-                className="flex h-full flex-col overflow-hidden border-border/70 py-0 shadow-sm"
+                className={`flex h-full flex-col overflow-hidden border-border/70 py-0 shadow-sm ${
+                  index === 0 ? "sm:col-span-2" : ""
+                }`}
               >
                 <div className="relative aspect-[4/3] overflow-hidden bg-muted">
                   <Image

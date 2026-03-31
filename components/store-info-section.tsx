@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { Clock, MapPin, Phone, Store } from "lucide-react"
+import { Clock, Facebook, Instagram, MapPin, Phone, Store } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { getStoreMapsUrl, storeData } from "@/lib/store-data"
@@ -8,9 +8,7 @@ const infoCards = [
   {
     icon: MapPin,
     title: "Dirección",
-    description:
-      storeData.address ??
-      `Dirección pública pendiente de confirmar. Usa el botón de Cómo llegar para localizar ${storeData.storeName} en ${storeData.city}.`,
+    description: storeData.address ?? storeData.city,
   },
   {
     icon: Clock,
@@ -20,9 +18,7 @@ const infoCards = [
   {
     icon: Phone,
     title: "Contacto",
-    description:
-      storeData.phone ??
-      "Contacto telefónico pendiente de confirmar. Mientras tanto, utiliza el formulario de reserva o consulta en tienda.",
+    description: storeData.phone ?? "Consulta disponibilidad en tienda.",
   },
   {
     icon: Store,
@@ -44,12 +40,11 @@ export function StoreInfoSection() {
                 Tienda y recogida en {storeData.city}
               </p>
               <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-background sm:text-4xl">
-                Información útil para venir, consultar y recoger
+                Ven a tienda, consulta disponibilidad y recoge tu reserva
               </h2>
               <p className="mt-4 max-w-2xl text-base leading-relaxed text-background/70 sm:text-lg">
-                La home mantiene visible lo que sí está claro: tienda local en Sitges,
-                recogida en tienda y una vía simple para consultar disponibilidad sin usar
-                datos inventados.
+                Encuentra Dr. Game en el centro de Sitges, consulta por teléfono o en redes
+                y pasa a recoger tus novedades, reservas o encargos cuando mejor te vaya.
               </p>
             </div>
 
@@ -81,8 +76,8 @@ export function StoreInfoSection() {
                 </h3>
                 <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
                   <p>Consulta el horario actualizado antes de desplazarte.</p>
-                  <p>Si buscas una novedad concreta, reserva o encarga para no depender de stock puntual.</p>
-                  <p>La recogida se resuelve en tienda y se mantiene como eje principal del MVP.</p>
+                  <p>Si buscas una novedad concreta, reserva o encarga con antelación.</p>
+                  <p>Recoge tu pedido en tienda con la comodidad de tenerlo preparado.</p>
                 </div>
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                   <Button asChild>
@@ -94,6 +89,27 @@ export function StoreInfoSection() {
                     <Link href="#reservas">Consultar disponibilidad</Link>
                   </Button>
                 </div>
+
+                {(storeData.instagramUrl || storeData.facebookUrl) && (
+                  <div className="mt-5 flex flex-wrap gap-3">
+                    {storeData.instagramUrl ? (
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={storeData.instagramUrl} target="_blank" rel="noreferrer">
+                          <Instagram className="size-4" />
+                          Instagram
+                        </a>
+                      </Button>
+                    ) : null}
+                    {storeData.facebookUrl ? (
+                      <Button variant="outline" size="sm" asChild>
+                        <a href={storeData.facebookUrl} target="_blank" rel="noreferrer">
+                          <Facebook className="size-4" />
+                          Facebook
+                        </a>
+                      </Button>
+                    ) : null}
+                  </div>
+                )}
               </CardContent>
             </Card>
 
@@ -102,10 +118,6 @@ export function StoreInfoSection() {
                 <h3 className="font-semibold text-background">Recogida en tienda</h3>
                 <p className="mt-2 text-sm leading-relaxed text-background/70">
                   {storeData.pickupMessage}
-                </p>
-                <p className="mt-4 text-sm leading-relaxed text-background/70">
-                  Si un dato operativo como teléfono, dirección pública o redes cambia, este
-                  bloque queda preparado para actualizarlo sin tocar el resto de la home.
                 </p>
               </CardContent>
             </Card>

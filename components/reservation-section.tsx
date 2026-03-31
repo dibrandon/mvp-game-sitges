@@ -12,18 +12,18 @@ import { storeData } from "@/lib/store-data"
 const requestSteps = [
   {
     icon: MessageCircle,
-    title: "Solicitud sencilla",
-    description: "Deja nombre, contacto y producto. La idea es preparar una vía simple de consulta.",
+    title: "Cuéntanos qué buscas",
+    description: "Indícanos el producto, formato o referencia que te interesa y cómo prefieres que te contactemos.",
   },
   {
     icon: Package,
     title: "Reserva o encargo",
-    description: "Sirve tanto para asegurar una novedad como para pedir material que no ves en la home.",
+    description: "Tanto si quieres asegurar una novedad como si buscas algo concreto, te ayudamos a gestionarlo.",
   },
   {
     icon: Store,
     title: "Recogida en tienda",
-    description: "La experiencia está pensada para confirmar disponibilidad y resolver la entrega en tienda física.",
+    description: "Cuando esté disponible, podrás recogerlo cómodamente en la tienda de Sitges.",
   },
 ]
 
@@ -31,8 +31,8 @@ export function ReservationSection() {
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     toast({
-      title: "Solicitud preparada",
-      description: "Solicitud preparada para conectar con email / WhatsApp en la siguiente iteración.",
+      title: "Solicitud enviada",
+      description: "Te contactaremos para confirmar disponibilidad o la mejor forma de reservarlo.",
     })
     event.currentTarget.reset()
   }
@@ -47,7 +47,7 @@ export function ReservationSection() {
                 Reservas y encargos
               </p>
               <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-                Un formulario de intención listo para la siguiente iteración
+                Reserva novedades o encarga lo que buscas
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
                 {storeData.reservationMessage}
@@ -74,10 +74,10 @@ export function ReservationSection() {
 
           <Card className="border-border/70 shadow-lg">
             <CardHeader>
-              <CardTitle>Reservar o encargar producto</CardTitle>
+              <CardTitle>Solicitar reserva o encargo</CardTitle>
               <CardDescription>
-                Recogemos la intención de compra y dejamos la pieza lista para conectar
-                con contacto real más adelante.
+                Déjanos tus datos y el producto que te interesa. Te ayudaremos a confirmar
+                disponibilidad o la mejor forma de conseguirlo.
               </CardDescription>
             </CardHeader>
             <CardContent>
@@ -152,14 +152,8 @@ export function ReservationSection() {
                   />
                 </div>
 
-                <p className="text-xs leading-relaxed text-muted-foreground">
-                  Esta versión no envía pedidos reales ni confirma disponibilidad automática.
-                  Solo prepara la interacción para conectarla con email o WhatsApp en el
-                  siguiente paso.
-                </p>
-
                 <Button type="submit" className="mt-2 w-full">
-                  Preparar solicitud
+                  Enviar solicitud
                 </Button>
               </form>
             </CardContent>

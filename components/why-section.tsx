@@ -3,28 +3,28 @@ import { Bookmark, MessageCircle, Sparkles, Store, Users } from "lucide-react"
 const reasons = [
   {
     icon: MessageCircle,
-    title: "Asesoramiento útil",
-    description: "Recomendación directa para elegir juego, producto de TCG o material de hobby sin dar rodeos.",
+    title: "Asesoramiento cercano",
+    description: "Te ayudamos a encontrar juego, producto de Magic o material de hobby según lo que buscas.",
   },
   {
     icon: Bookmark,
-    title: "Reservas simples",
-    description: "Un proceso claro para dejar intención de compra sin depender todavía de stock en tiempo real.",
+    title: "Reservas sencillas",
+    description: "Reserva una novedad o deja encargado un producto concreto de forma rápida y clara.",
   },
   {
     icon: Store,
     title: "Recogida en tienda",
-    description: "La propuesta comercial se apoya en la tienda física como punto natural para cerrar la operación.",
+    description: "Compra, reserva o encarga con la comodidad de recogerlo en la tienda de Sitges.",
   },
   {
     icon: Sparkles,
     title: "Selección curada",
-    description: "Catálogo de muestra pensado para parecer creíble, editable y fácil de presentar a cliente real.",
+    description: "Una selección de juegos, TCG y hobby pensada para recomendar bien y acertar más.",
   },
   {
     icon: Users,
-    title: "Comunidad local",
-    description: "La tienda gana valor cuando producto y experiencia física conectan con la escena de Sitges.",
+    title: "Afición y comunidad",
+    description: "Una tienda para descubrir novedades, jugar, comentar partidas y seguir la afición más de cerca.",
   },
 ]
 
@@ -34,14 +34,14 @@ export function WhySection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-10 max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-            Por qué esta propuesta funciona
+            Por qué elegir Dr. Game
           </p>
           <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Menos humo, más utilidad comercial
+            Atención cercana y tienda especializada
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            La home se apoya en argumentos realistas para una tienda especializada: producto,
-            consejo, reservas, recogida y comunidad local.
+            Juegos de mesa, Magic, Warhammer y accesorios con una forma sencilla de consultar,
+            reservar y recoger en tienda.
           </p>
         </div>
 

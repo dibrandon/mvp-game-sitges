@@ -1,3 +1,4 @@
+// Pendiente de validación con propietario. Datos cargados desde fuentes públicas consistentes.
 export interface StoreData {
   storeName: string
   city: string
@@ -14,19 +15,19 @@ export interface StoreData {
 export const storeData: StoreData = {
   storeName: "Dr. Game",
   city: "Sitges",
-  address: null,
-  phone: null,
+  address: "Carrer Àngel Vidal 17, 08870 Sitges",
+  phone: "931 28 92 20",
   whatsappUrl: null,
-  instagramUrl: null,
-  facebookUrl: null,
-  openingHours: "Consulta horario actualizado en tienda o redes.",
+  instagramUrl: "https://www.instagram.com/dr.gamesitges/",
+  facebookUrl: "https://www.facebook.com/DoctorGameSitges",
+  openingHours: "Consulta el horario actualizado en tienda o redes antes de venir.",
   pickupMessage:
-    "Reserva o encarga el producto que te interesa y recógelo en tienda cuando esté preparado.",
+    "Reserva tus novedades, encarga lo que buscas y recógelo en tienda cuando te vaya bien.",
   reservationMessage:
-    "Si buscas una novedad, un título concreto o material de hobby, deja tu solicitud y te ayudamos a gestionarlo para recogida en tienda.",
+    "Si buscas una novedad, una caja concreta o material de hobby, déjanos tu consulta y te ayudamos a reservarlo o encargarlo para recoger en tienda.",
 }
 
 export function getStoreMapsUrl(store: StoreData = storeData) {
-  const query = [store.storeName, store.address, store.city].filter(Boolean).join(", ")
+  const query = [store.storeName, store.address ?? store.city].filter(Boolean).join(", ")
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`
 }

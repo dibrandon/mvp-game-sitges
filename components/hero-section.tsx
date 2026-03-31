@@ -8,18 +8,18 @@ import { storeData } from "@/lib/store-data"
 const highlights = [
   {
     icon: Sparkles,
-    title: "Novedades visibles",
-    description: "Selección clara de juegos, TCG, Warhammer y hobby para enseñar lo que más interesa.",
+    title: "Novedades seleccionadas",
+    description: "Lanzamientos, reposiciones y productos destacados para seguir de cerca.",
   },
   {
     icon: PackageCheck,
     title: "Reservas y encargos",
-    description: storeData.reservationMessage,
+    description: "Si buscas una novedad o una referencia concreta, te ayudamos a conseguirla.",
   },
   {
     icon: Store,
-    title: "Recogida en tienda",
-    description: storeData.pickupMessage,
+    title: "Consulta disponibilidad",
+    description: "Llámanos, escríbenos o pásate por tienda para confirmar producto y recogida.",
   },
 ]
 
@@ -46,11 +46,12 @@ export function HeroSection() {
 
             <div className="space-y-4">
               <h1 className="max-w-3xl font-serif text-4xl font-bold leading-tight tracking-tight text-foreground text-balance sm:text-5xl lg:text-6xl">
-                Juegos de mesa, Magic, Warhammer y hobby con recogida en tienda
+                Juegos de mesa, Magic y hobby en Sitges
               </h1>
               <p className="max-w-2xl text-base leading-relaxed text-muted-foreground text-pretty sm:text-lg">
-                Dr. Game plantea una home clara para enseñar qué vende la tienda, destacar
-                novedades y facilitar reservas o encargos sin prometer más de la cuenta.
+                Descubre juegos de mesa, producto de Magic, Warhammer y accesorios con una
+                selección cuidada, atención cercana y opción de reservar o encargar para
+                recoger en tienda.
               </p>
             </div>
 
@@ -80,10 +81,11 @@ export function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-foreground/55 via-foreground/10 to-transparent" />
             <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-background/20 bg-background/92 p-4 shadow-lg backdrop-blur">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-primary">
-                Recogida en tienda
+                Reserva, encarga y recoge
               </p>
               <p className="mt-2 text-sm leading-relaxed text-foreground">
-                {storeData.pickupMessage}
+                Consulta disponibilidad, reserva lo que te interesa y ven a recogerlo a la
+                tienda de Sitges con la tranquilidad de tenerlo preparado.
               </p>
             </div>
           </div>

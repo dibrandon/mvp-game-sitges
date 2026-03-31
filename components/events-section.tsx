@@ -28,15 +28,14 @@ export function EventsSection() {
         <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
             <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-              Comunidad y eventos
+              Actividad en tienda
             </p>
             <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-              Actividad flexible, comunicada con prudencia
+              Torneos, partidas y hobby durante todo el año
             </h2>
             <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-              Aquí no se fija una agenda inventada. La propuesta es mostrar el tipo de
-              actividad que puede vivir la tienda y dirigir la consulta a tienda o redes
-              para confirmar fechas.
+              Consulta en tienda o en redes las próximas convocatorias, presentaciones y
+              encuentros para unirte a la actividad que más te interese.
             </p>
           </div>
 

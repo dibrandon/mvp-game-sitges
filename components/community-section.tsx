@@ -4,23 +4,23 @@ import { Dices, MessageCircle, Paintbrush, Users } from "lucide-react"
 const features = [
   {
     icon: Dices,
-    title: "Espacio para jugar",
-    description: "La tienda quiere servir como punto de paso para partidas, demostraciones y descubrimiento de juegos.",
+    title: "Juego en tienda",
+    description: "Mesas para partidas, demostraciones y encuentros entre aficionados de distintos niveles.",
   },
   {
     icon: MessageCircle,
-    title: "Recomendación cercana",
-    description: "Producto explicado con criterio, tanto para regalos como para seguir una afición concreta.",
+    title: "Ludoteca y descubrimiento",
+    description: "Un buen punto de partida para conocer juegos, pedir consejo y encontrar tu próxima mesa.",
   },
   {
     icon: Users,
-    title: "Comunidad local",
-    description: "Un punto de encuentro para gente de Sitges y alrededores con intereses comunes dentro del hobby.",
+    title: "Torneos y encuentros",
+    description: "Actividad alrededor de Magic, juegos de mesa y otros formatos según la temporada y la comunidad.",
   },
   {
     icon: Paintbrush,
     title: "Hobby y pintura",
-    description: "Miniaturas, pinturas y conversación especializada para quien disfruta también de la parte creativa.",
+    description: "Miniaturas, pinturas y conversación especializada para seguir proyectos y afición.",
   },
 ]
 
@@ -44,12 +44,11 @@ export function CommunitySection() {
                 Comunidad
               </p>
               <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-                Un espacio para jugar, descubrir novedades y compartir hobby
+                La tienda también es un lugar para jugar y descubrir
               </h2>
               <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                La experiencia física no se limita a la compra. La tienda también quiere
-                funcionar como lugar donde ver producto, comentar partidas y conectar con la
-                comunidad local de juegos y miniaturas.
+                En Dr. Game puedes acercarte a ver novedades, descubrir juegos, preguntar por
+                formatos de Magic o seguir tu proyecto de miniaturas con gente de la afición.
               </p>
             </div>
 

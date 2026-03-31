@@ -11,14 +11,14 @@ export function CategoriesSection() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="mb-10 max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
-            Qué vende la tienda
+            Categorías
           </p>
           <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Cuatro líneas claras para entender la propuesta
+            Qué puedes encontrar en Dr. Game
           </h2>
           <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-            La home ordena la oferta en familias reconocibles para que un cliente local vea
-            rápido qué puede descubrir, reservar o encargar en Dr. Game.
+            Juegos de mesa, Magic, Warhammer y accesorios para jugar, regalar o seguir tu
+            afición con una tienda especializada cerca.
           </p>
         </div>
 
