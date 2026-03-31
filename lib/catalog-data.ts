@@ -51,7 +51,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "bg-catan",
     name: "CATAN",
     category: "juegos de mesa",
-    shortDescription: "Un clásico de negociación y gestión para iniciar o ampliar ludoteca.",
+    shortDescription: "Un clásico imprescindible para quien quiere empezar o ampliar ludoteca.",
     priceLabel: "44,95 €",
     availabilityStatus: "disponible",
     image: "/images/category-boardgames.jpg",
@@ -81,7 +81,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "bg-atr-europa",
     name: "Aventureros al Tren: Europa",
     category: "juegos de mesa",
-    shortDescription: "Una apuesta segura para grupos que buscan aprender rápido y repetir.",
+    shortDescription: "Una apuesta segura para grupos que quieren aprender rápido y repetir partida.",
     priceLabel: "47,95 €",
     availabilityStatus: "disponible",
     image: "/images/category-boardgames.jpg",
@@ -121,7 +121,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "mtg-commander-deck",
     name: "Commander Deck listo para jugar",
     category: "magic",
-    shortDescription: "Opción directa para mesa multijugador y comunidad casual.",
+    shortDescription: "Una forma directa de entrar en Commander con mazo listo para mesa.",
     priceLabel: "54,95 €",
     availabilityStatus: "reservable",
     image: "/images/category-tcg.jpg",
@@ -151,7 +151,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "mtg-box",
     name: "Caja de sobres Play Booster",
     category: "magic",
-    shortDescription: "Producto de ticket alto para reserva, encargo o reposición puntual.",
+    shortDescription: "Ideal para abrir colección, draftear o asegurar producto antes de que vuele.",
     priceLabel: "164,95 €",
     availabilityStatus: "bajo_pedido",
     image: "/images/category-tcg.jpg",
@@ -171,7 +171,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "wh-40k-intro",
     name: "Warhammer 40,000 Introductory Set",
     category: "warhammer",
-    shortDescription: "Caja de entrada sólida para empezar con miniaturas, reglas y hobby.",
+    shortDescription: "Una buena puerta de entrada para empezar con miniaturas, reglas y hobby.",
     priceLabel: "65,00 €",
     availabilityStatus: "disponible",
     image: "/images/category-miniatures.jpg",
@@ -241,7 +241,7 @@ export const catalogProducts: CatalogProduct[] = [
     id: "ac-deck-box",
     name: "Deck Box premium para Commander",
     category: "accesorios",
-    shortDescription: "Caja rígida para llevar mazo, tokens y pequeño extra de forma segura.",
+    shortDescription: "Caja rígida para llevar mazo, tokens y lo esencial bien protegido.",
     priceLabel: "14,95 €",
     availabilityStatus: "disponible",
     image: "/images/category-accessories.jpg",
@@ -290,3 +290,16 @@ export const catalogProducts: CatalogProduct[] = [
 ]
 
 export const featuredCatalogProducts = catalogProducts.filter((product) => product.featured)
+
+const homeFeaturedProductIds = [
+  "bg-catan",
+  "bg-atr-europa",
+  "mtg-commander-deck",
+  "mtg-box",
+  "wh-40k-intro",
+  "ac-deck-box",
+]
+
+export const homeFeaturedCatalogProducts = homeFeaturedProductIds
+  .map((id) => catalogProducts.find((product) => product.id === id))
+  .filter((product): product is CatalogProduct => Boolean(product))

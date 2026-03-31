@@ -6,17 +6,17 @@ const footerGroups = [
   {
     title: "Explorar",
     links: [
-      { name: "Catálogo", href: "#categorias" },
       { name: "Novedades", href: "#novedades" },
       { name: "Reservas", href: "#reservas" },
+      { name: "Comunidad", href: "#comunidad" },
     ],
   },
   {
     title: "Tienda",
     links: [
-      { name: "Comunidad", href: "#comunidad" },
-      { name: "Actividad", href: "#actividad" },
       { name: "Contacto", href: "#contacto" },
+      { name: "Cómo llegar", href: "#contacto" },
+      { name: "Recogida en tienda", href: "#contacto" },
     ],
   },
 ]
@@ -44,8 +44,8 @@ export function Footer() {
               {storeData.storeName}
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Juegos de mesa, Magic, Warhammer y accesorios en {storeData.city}, con foco en
-              novedades, reservas, encargos y recogida en tienda.
+              Juegos de mesa, Magic, Warhammer y accesorios en {storeData.city}, con una
+              selección cuidada, reservas sencillas y recogida en tienda.
             </p>
             <p className="mt-4 text-sm text-muted-foreground">{storeData.pickupMessage}</p>
 

@@ -11,14 +11,14 @@ const infoCards = [
     description: storeData.address ?? storeData.city,
   },
   {
-    icon: Clock,
-    title: "Horario",
-    description: storeData.openingHours,
-  },
-  {
     icon: Phone,
     title: "Contacto",
     description: storeData.phone ?? "Consulta disponibilidad en tienda.",
+  },
+  {
+    icon: Clock,
+    title: "Horario",
+    description: storeData.openingHours,
   },
   {
     icon: Store,
@@ -31,7 +31,7 @@ export function StoreInfoSection() {
   const mapsUrl = getStoreMapsUrl()
 
   return (
-    <section id="contacto" className="scroll-mt-24 bg-foreground py-16 sm:py-20">
+    <section id="contacto" className="scroll-mt-24 bg-foreground py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div className="flex flex-col gap-8">
@@ -72,7 +72,7 @@ export function StoreInfoSection() {
             <Card className="border-background/15 bg-background py-0 shadow-lg">
               <CardContent className="p-6">
                 <h3 className="font-serif text-2xl font-semibold text-foreground">
-                  Antes de venir
+                  Información útil antes de venir
                 </h3>
                 <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
                   <p>Consulta el horario actualizado antes de desplazarte.</p>
@@ -89,27 +89,6 @@ export function StoreInfoSection() {
                     <Link href="#reservas">Consultar disponibilidad</Link>
                   </Button>
                 </div>
-
-                {(storeData.instagramUrl || storeData.facebookUrl) && (
-                  <div className="mt-5 flex flex-wrap gap-3">
-                    {storeData.instagramUrl ? (
-                      <Button variant="outline" size="sm" asChild>
-                        <a href={storeData.instagramUrl} target="_blank" rel="noreferrer">
-                          <Instagram className="size-4" />
-                          Instagram
-                        </a>
-                      </Button>
-                    ) : null}
-                    {storeData.facebookUrl ? (
-                      <Button variant="outline" size="sm" asChild>
-                        <a href={storeData.facebookUrl} target="_blank" rel="noreferrer">
-                          <Facebook className="size-4" />
-                          Facebook
-                        </a>
-                      </Button>
-                    ) : null}
-                  </div>
-                )}
               </CardContent>
             </Card>
 
@@ -121,6 +100,37 @@ export function StoreInfoSection() {
                 </p>
               </CardContent>
             </Card>
+
+            {(storeData.instagramUrl || storeData.facebookUrl) && (
+              <div className="flex flex-wrap gap-3">
+                {storeData.instagramUrl ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-background/20 text-background hover:bg-background/10 hover:text-background"
+                    asChild
+                  >
+                    <a href={storeData.instagramUrl} target="_blank" rel="noreferrer">
+                      <Instagram className="size-4" />
+                      Instagram
+                    </a>
+                  </Button>
+                ) : null}
+                {storeData.facebookUrl ? (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="border-background/20 text-background hover:bg-background/10 hover:text-background"
+                    asChild
+                  >
+                    <a href={storeData.facebookUrl} target="_blank" rel="noreferrer">
+                      <Facebook className="size-4" />
+                      Facebook
+                    </a>
+                  </Button>
+                ) : null}
+              </div>
+            )}
           </div>
         </div>
       </div>

@@ -7,23 +7,22 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { storeData } from "@/lib/store-data"
 
 const requestSteps = [
   {
     icon: MessageCircle,
     title: "Cuéntanos qué buscas",
-    description: "Indícanos el producto, formato o referencia que te interesa y cómo prefieres que te contactemos.",
+    description: "Indícanos producto, formato o referencia.",
   },
   {
     icon: Package,
-    title: "Reserva o encargo",
-    description: "Tanto si quieres asegurar una novedad como si buscas algo concreto, te ayudamos a gestionarlo.",
+    title: "Reserva o encarga",
+    description: "Te ayudamos a conseguirlo de la forma más cómoda.",
   },
   {
     icon: Store,
     title: "Recogida en tienda",
-    description: "Cuando esté disponible, podrás recogerlo cómodamente en la tienda de Sitges.",
+    description: "Pasa a recogerlo cuando esté listo.",
   },
 ]
 
@@ -38,7 +37,7 @@ export function ReservationSection() {
   }
 
   return (
-    <section id="reservas" className="scroll-mt-24 bg-primary/5 py-16 sm:py-20">
+    <section id="reservas" className="scroll-mt-24 bg-primary/5 py-14 sm:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
           <div className="flex flex-col gap-6">
@@ -47,26 +46,31 @@ export function ReservationSection() {
                 Reservas y encargos
               </p>
               <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-                Reserva novedades o encarga lo que buscas
+                Reserva una novedad o consulta una referencia
               </h2>
-              <p className="mt-4 text-base leading-relaxed text-muted-foreground sm:text-lg">
-                {storeData.reservationMessage}
+              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
+                Si buscas un lanzamiento, un mazo, una caja o material de hobby, déjanos tu
+                consulta y te ayudamos a encontrar la mejor forma de reservarlo o encargarlo.
               </p>
             </div>
 
-            <div className="grid gap-4">
+            <div className="grid gap-3">
               {requestSteps.map((step) => (
                 <div
                   key={step.title}
-                  className="rounded-2xl border border-border/70 bg-card/80 p-5 shadow-sm"
+                  className="rounded-2xl border border-border/70 bg-card/80 p-4 shadow-sm"
                 >
-                  <div className="flex size-11 items-center justify-center rounded-xl bg-primary/10">
-                    <step.icon className="size-5 text-primary" />
+                  <div className="flex items-center gap-3">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                      <step.icon className="size-5 text-primary" />
+                    </div>
+                    <div>
+                      <h3 className="text-base font-semibold text-foreground">{step.title}</h3>
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                        {step.description}
+                      </p>
+                    </div>
                   </div>
-                  <h3 className="mt-4 text-base font-semibold text-foreground">{step.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
                 </div>
               ))}
             </div>
@@ -76,8 +80,8 @@ export function ReservationSection() {
             <CardHeader>
               <CardTitle>Solicitar reserva o encargo</CardTitle>
               <CardDescription>
-                Déjanos tus datos y el producto que te interesa. Te ayudaremos a confirmar
-                disponibilidad o la mejor forma de conseguirlo.
+                Déjanos tus datos y el producto que te interesa para ayudarte a reservarlo,
+                encargarlo o dejarlo listo para recoger.
               </CardDescription>
             </CardHeader>
             <CardContent>
