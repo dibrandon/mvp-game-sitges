@@ -12,17 +12,17 @@ const requestSteps = [
   {
     icon: MessageCircle,
     title: "Cuéntanos qué buscas",
-    description: "Indícanos producto, formato o referencia.",
+    description: "Dinos el juego, mazo, caja o referencia que te interesa.",
   },
   {
     icon: Package,
-    title: "Reserva o encarga",
-    description: "Te ayudamos a conseguirlo de la forma más cómoda.",
+    title: "Te ayudamos a reservarlo o encargarlo",
+    description: "Te orientamos según disponibilidad y la mejor forma de conseguirlo.",
   },
   {
     icon: Store,
-    title: "Recogida en tienda",
-    description: "Pasa a recogerlo cuando esté listo.",
+    title: "Pásate a recogerlo en tienda",
+    description: "Déjalo preparado y ven con la tranquilidad de tenerlo confirmado.",
   },
 ]
 
@@ -37,64 +37,59 @@ export function ReservationSection() {
   }
 
   return (
-    <section id="reservas" className="scroll-mt-24 bg-primary/5 py-14 sm:py-20">
+    <section id="reservas" className="scroll-mt-24 bg-primary/5 py-10 sm:py-14">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
-          <div className="flex flex-col gap-6">
+        <div className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr] lg:items-start">
+          <div className="flex flex-col gap-4">
             <div>
               <p className="text-sm font-semibold uppercase tracking-[0.22em] text-primary">
                 Reservas y encargos
               </p>
-              <h2 className="mt-3 font-serif text-3xl font-bold tracking-tight text-foreground sm:text-4xl text-balance">
-                Reserva una novedad o consulta una referencia
+              <h2 className="mt-2.5 font-serif text-3xl font-bold tracking-tight text-balance text-foreground sm:text-4xl">
+                Reserva o encarga lo que buscas
               </h2>
-              <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-                Si buscas un lanzamiento, un mazo, una caja o material de hobby, déjanos tu
-                consulta y te ayudamos a encontrar la mejor forma de reservarlo o encargarlo.
+              <p className="mt-3 text-[15px] leading-6 text-muted-foreground sm:max-w-2xl sm:text-lg sm:leading-7">
+                Déjanos el juego, mazo, caja o referencia que te interesa y te ayudamos a
+                dejarlo reservado, encargado o listo para recoger en tienda.
               </p>
             </div>
 
-            <div className="grid gap-3">
+            <ul className="divide-y divide-border/60">
               {requestSteps.map((step) => (
-                <div
-                  key={step.title}
-                  className="rounded-2xl border border-border/70 bg-card/80 p-4 shadow-sm"
-                >
-                  <div className="flex items-center gap-3">
-                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary/10">
-                      <step.icon className="size-5 text-primary" />
-                    </div>
-                    <div>
-                      <h3 className="text-base font-semibold text-foreground">{step.title}</h3>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                        {step.description}
-                      </p>
-                    </div>
+                <li key={step.title} className="flex gap-3 py-3.5 first:pt-0 last:pb-0">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                    <step.icon className="size-4 text-primary" />
                   </div>
-                </div>
+                  <div>
+                    <h3 className="text-base font-semibold text-foreground">{step.title}</h3>
+                    <p className="mt-1 text-sm leading-5 text-muted-foreground">
+                      {step.description}
+                    </p>
+                  </div>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          <Card className="border-border/70 shadow-lg">
-            <CardHeader>
-              <CardTitle>Solicitar reserva o encargo</CardTitle>
+          <Card className="rounded-2xl border-border/70 bg-card/95 py-0 shadow-lg">
+            <CardHeader className="px-5 pb-0 pt-5 sm:px-6 sm:pt-6">
+              <CardTitle>Solicita tu reserva o encargo</CardTitle>
               <CardDescription>
                 Déjanos tus datos y el producto que te interesa para ayudarte a reservarlo,
                 encargarlo o dejarlo listo para recoger.
               </CardDescription>
             </CardHeader>
-            <CardContent>
-              <form className="flex flex-col gap-4" onSubmit={handleSubmit}>
-                <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="flex flex-col gap-2">
+            <CardContent className="p-5 pt-4 sm:p-6 sm:pt-5">
+              <form className="flex flex-col gap-3.5" onSubmit={handleSubmit}>
+                <div className="grid gap-3.5 sm:grid-cols-2">
+                  <div className="flex flex-col gap-1.5">
                     <label htmlFor="name" className="text-sm font-medium text-foreground">
                       Nombre
                     </label>
                     <Input id="name" name="name" placeholder="Tu nombre" required />
                   </div>
 
-                  <div className="flex flex-col gap-2">
+                  <div className="flex flex-col gap-1.5">
                     <label htmlFor="contact" className="text-sm font-medium text-foreground">
                       Email o teléfono
                     </label>
@@ -107,7 +102,7 @@ export function ReservationSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   <label htmlFor="product" className="text-sm font-medium text-foreground">
                     Producto o referencia
                   </label>
@@ -119,7 +114,7 @@ export function ReservationSection() {
                   />
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   <span className="text-sm font-medium text-foreground">Tipo de solicitud</span>
                   <div className="flex flex-wrap gap-4">
                     <label className="flex cursor-pointer items-center gap-2 text-sm text-foreground">
@@ -144,7 +139,7 @@ export function ReservationSection() {
                   </div>
                 </div>
 
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-1.5">
                   <label htmlFor="notes" className="text-sm font-medium text-foreground">
                     Detalles adicionales
                   </label>
@@ -152,11 +147,11 @@ export function ReservationSection() {
                     id="notes"
                     name="notes"
                     placeholder="Cantidad, facción, edición, idioma o cualquier detalle útil"
-                    rows={4}
+                    rows={3}
                   />
                 </div>
 
-                <Button type="submit" className="mt-2 w-full">
+                <Button type="submit" className="mt-1 w-full">
                   Enviar solicitud
                 </Button>
               </form>

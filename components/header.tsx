@@ -4,7 +4,13 @@ import { useState } from "react"
 import Link from "next/link"
 import { Menu } from "lucide-react"
 import { Button } from "@/components/ui/button"
-import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet"
 import { storeData } from "@/lib/store-data"
 
 const navigation = [
@@ -53,13 +59,18 @@ export function Header() {
 
         <Sheet open={isOpen} onOpenChange={setIsOpen}>
           <SheetTrigger asChild className="lg:hidden">
-            <Button variant="ghost" size="icon">
+            <Button variant="ghost" size="icon" aria-label="Abrir menú principal">
               <Menu className="size-5" />
               <span className="sr-only">Abrir menú</span>
             </Button>
           </SheetTrigger>
           <SheetContent side="right" className="w-full sm:max-w-sm">
             <SheetTitle className="sr-only">Navegación principal</SheetTitle>
+            <SheetDescription className="sr-only">
+              Enlaces principales a inicio, novedades, reservas, comunidad y datos de la
+              tienda.
+            </SheetDescription>
+
             <div className="flex flex-col gap-6 pt-6">
               <div>
                 <p className="font-serif text-2xl font-semibold text-foreground">

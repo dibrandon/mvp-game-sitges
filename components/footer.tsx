@@ -44,8 +44,8 @@ export function Footer() {
               {storeData.storeName}
             </Link>
             <p className="mt-4 max-w-md text-sm leading-relaxed text-muted-foreground">
-              Juegos de mesa, Magic, Warhammer y accesorios en {storeData.city}, con una
-              selección cuidada, reservas sencillas y recogida en tienda.
+              Juegos de mesa, Magic, Warhammer y accesorios en {storeData.city}, con atención
+              cercana, reservas sencillas y recogida en tienda.
             </p>
             <p className="mt-4 text-sm text-muted-foreground">{storeData.pickupMessage}</p>
 
@@ -90,7 +90,7 @@ export function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t pt-6 text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
           <p>© {new Date().getFullYear()} {storeData.storeName}</p>
-          <p>Reserva, encargo y recogida en tienda.</p>
+          <p>Reservas, encargos y recogida en tienda.</p>
         </div>
       </div>
     </footer>
