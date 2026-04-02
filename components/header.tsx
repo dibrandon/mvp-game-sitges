@@ -84,22 +84,20 @@ export function Header() {
                 </p>
               </div>
 
-              <div className="mt-7 flex flex-1 flex-col justify-center">
-                <nav className="flex flex-col gap-1.5">
-                  {navigation.map((item) => (
-                    <Link
-                      key={item.name}
-                      href={item.href}
-                      onClick={() => setIsOpen(false)}
-                      className="rounded-2xl px-3.5 py-3 text-base font-medium text-foreground/90 transition-colors hover:bg-secondary hover:text-foreground"
-                    >
-                      {item.name}
-                    </Link>
-                  ))}
-                </nav>
-              </div>
+              <nav className="mt-7 flex flex-col gap-1.5">
+                {navigation.map((item) => (
+                  <Link
+                    key={item.name}
+                    href={item.href}
+                    onClick={() => setIsOpen(false)}
+                    className="rounded-2xl px-3.5 py-3 text-base font-medium text-foreground/90 transition-colors hover:bg-secondary hover:text-foreground"
+                  >
+                    {item.name}
+                  </Link>
+                ))}
+              </nav>
 
-              <div className="mt-auto flex flex-col gap-3 border-t border-border/70 pt-4">
+              <div className="mt-8 flex flex-col gap-3 border-t border-border/70 pt-4">
                 <Button
                   variant="outline"
                   className="h-11 w-full border-border/70 bg-background"
