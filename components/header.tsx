@@ -64,41 +64,52 @@ export function Header() {
               <span className="sr-only">Abrir menú</span>
             </Button>
           </SheetTrigger>
-          <SheetContent side="right" className="w-full sm:max-w-sm">
+          <SheetContent side="right" className="gap-0 p-0">
             <SheetTitle className="sr-only">Navegación principal</SheetTitle>
             <SheetDescription className="sr-only">
               Enlaces principales a inicio, novedades, reservas, comunidad y datos de la
               tienda.
             </SheetDescription>
 
-            <div className="flex flex-col gap-6 pt-6">
-              <div>
-                <p className="font-serif text-2xl font-semibold text-foreground">
+            <div className="flex h-full flex-col px-5 pb-5 pt-6 sm:px-6 sm:pb-6">
+              <div className="rounded-[1.4rem] border border-border/70 bg-secondary/40 px-4 py-4 pr-12 shadow-sm">
+                <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-primary">
                   {storeData.storeName}
                 </p>
-                <p className="text-sm text-muted-foreground">{storeData.city}</p>
+                <p className="mt-1.5 font-serif text-[2rem] font-semibold leading-none text-foreground">
+                  {storeData.city}
+                </p>
+                <p className="mt-2.5 max-w-[16rem] text-sm leading-6 text-muted-foreground">
+                  Novedades, reservas y datos de tienda en un acceso rápido y claro.
+                </p>
               </div>
 
-              <nav className="flex flex-col gap-4">
-                {navigation.map((item) => (
-                  <Link
-                    key={item.name}
-                    href={item.href}
-                    onClick={() => setIsOpen(false)}
-                    className="text-lg font-medium text-foreground transition-colors hover:text-primary"
-                  >
-                    {item.name}
-                  </Link>
-                ))}
-              </nav>
+              <div className="mt-7 flex flex-1 flex-col justify-center">
+                <nav className="flex flex-col gap-1.5">
+                  {navigation.map((item) => (
+                    <Link
+                      key={item.name}
+                      href={item.href}
+                      onClick={() => setIsOpen(false)}
+                      className="rounded-2xl px-3.5 py-3 text-base font-medium text-foreground/90 transition-colors hover:bg-secondary hover:text-foreground"
+                    >
+                      {item.name}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
 
-              <div className="flex flex-col gap-3 border-t pt-4">
-                <Button variant="outline" className="w-full" asChild>
+              <div className="mt-auto flex flex-col gap-3 border-t border-border/70 pt-4">
+                <Button
+                  variant="outline"
+                  className="h-11 w-full border-border/70 bg-background"
+                  asChild
+                >
                   <Link href="#novedades" onClick={() => setIsOpen(false)}>
                     Ver novedades
                   </Link>
                 </Button>
-                <Button className="w-full" asChild>
+                <Button className="h-11 w-full" asChild>
                   <Link href="#reservas" onClick={() => setIsOpen(false)}>
                     Reservar o encargar
                   </Link>
